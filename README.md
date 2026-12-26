@@ -1,14 +1,12 @@
 # Chain
 
-Private repo for **Agent Blockchain** only.
+Public Bitcoin search.
 
-Public Bitcoin search. An address, a transaction id, or the large outputs in the latest blocks. A watchlist is addresses you add yourself.
+Look up an address, a transaction id, or the large outputs in the latest blocks. A watchlist is addresses you add yourself.
 
-The chain shows amounts and scripts. It does not show a person's name. No key. No wallet. No trade.
+The chain shows amounts and scripts. It does not show a person's name. No API key. No wallet. No trade.
 
-## Code
-
-Working copy: `~/src/agent-blockchain/`
+## Run it
 
 ```bash
 python3 scan.py address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa
@@ -21,18 +19,15 @@ python3 -m unittest test_scan.py
 
 A whale line is an output of at least 10 BTC. `--min` changes the cutoff. The scan reads at most 3 recent blocks.
 
-## Site
+Data comes from the public mempool.space API.
 
-`site/` is the Chain page source. The live deploy still comes from `sirsote-website/p/chain/` until that path is changed on purpose.
+## Page
 
-Live: `https://www.sirsote.com/p/chain/`
+`site/` is the browser page for the same search. The watchlist stays in that browser.
 
-The browser watchlist stays in that browser.
+## What this shows
 
-## Notes
-
-Vault copy: `.sote/agent-blockchain/`
-
-Boxes: `CHECKLIST.md`. Status: `STATUS.md`.
-
-More work waits until he opens this project again.
+- Public API reads with no key
+- Address, transaction, and large-output search
+- A watchlist that stores only addresses and labels
+- Tests for classify, balance, whale filter, and watchlist replace
